@@ -66,6 +66,7 @@ export {
   isFalsy,
   // Form validation
   isPhoneNumber,
+  isPostalCode,
   isCreditCard,
   isStrongPassword,
   // Length checks
@@ -88,6 +89,7 @@ export {
   isNode,
   isWebWorker,
   isServer,
+  getBrowserDetails,
   // File checks
   hasFileExtension,
   isImageFile,
@@ -121,7 +123,7 @@ export {
 } from './is/index.js';
 
 // Re-export types
-export type { PasswordOptions } from './is/index.js';
+export type { PasswordOptions, BrowserDetails } from './is/index.js';
 
 // Assertion functions
 export {
@@ -164,6 +166,22 @@ export {
   toPascalCase,
   toSnakeCase,
   toKebabCase,
+  reverseString,
+} from './utils/index.js';
+
+// String sanitization utilities
+export {
+  escapeHtml,
+  unescapeHtml,
+  stripHtml,
+  slugify,
+  sanitizeFilename,
+  normalizeWhitespace,
+  removeNonAlphanumeric,
+  removeNonPrintable,
+  truncate,
+  removeAccents,
+  escapeRegExp,
 } from './utils/index.js';
 
 // Array utilities

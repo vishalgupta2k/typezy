@@ -236,7 +236,7 @@ pnpm add typezy</code></pre>
       <div class="card">
         <h2>Pattern 3: Form Validation</h2>
         <p>When you need to collect errors for a UI instead of throwing an exception, use the validation modules.</p>
-<pre><code><span class="keyword">import</span> { createValidator, validateRequired, validateEmail, validateSchema } <span class="keyword">from</span> <span class="string">'typezy/validate'</span>;
+<pre><code><span class="keyword">import</span> { createValidator, validateRequired, validateEmail, validateSchema } <span class="keyword">from</span> <span class="string">'typezy'</span>;
 
 <span class="comment">// 1. Compose multiple validators into one</span>
 <span class="keyword">const</span> validateEmailField = <span class="function">createValidator</span>(
