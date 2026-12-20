@@ -92,22 +92,13 @@ try {
 }
 ```
 
-### Import Submodules
+### Imports and Tree-Shaking
 
-You can also import from specific submodules for better tree-shaking:
+Everything is imported from the package root. typezy ships as a single ES module marked side-effect free, so bundlers such as Vite, webpack, Rollup and esbuild drop whatever you don't import:
 
 ```typescript
-// Import only check functions
-import { isString, isNumber } from 'typezy/is';
-
-// Import only assertion functions
-import { assertString, assertNumber } from 'typezy/assert';
-
-// Import only validation functions
-import { validateEmail, createValidator } from 'typezy/validate';
-
-// Import only types
-import type { DeepPartial, Brand, Prettify } from 'typezy/types';
+import { isString, assertString, validateEmail } from 'typezy';
+import type { DeepPartial, Brand, Prettify } from 'typezy';
 ```
 
 ## API Reference
@@ -337,6 +328,7 @@ All assertion functions throw `AssertionError` on failure and accept an optional
 | `toPascalCase(value)` | Converts string to PascalCase |
 | `toSnakeCase(value)` | Converts string to snake_case |
 | `toKebabCase(value)` | Converts string to kebab-case |
+| `reverseString(value)` | Reverses the characters of a string |
 
 ### String Sanitization Utilities
 
@@ -543,7 +535,7 @@ Composable validation for form fields — returns `{ valid, error? }` objects:
 | `validateSchema(data, schema)` | Validates an object against a schema |
 
 ```typescript
-import { validateSchema, validateRequired, validateEmail, validateInRange } from 'typezy/validate';
+import { validateSchema, validateRequired, validateEmail, validateInRange } from 'typezy';
 
 const schema = {
   email: [validateRequired, validateEmail],
@@ -687,7 +679,7 @@ cx('btn', isActive && 'btn-active', size === 'lg' && 'btn-lg');
 
 ### TypeScript Utility Types
 
-Reusable type helpers — import from `typezy/types`:
+Reusable type helpers — import from `typezy`:
 
 | Type | Description |
 |------|-------------|
@@ -708,7 +700,7 @@ Reusable type helpers — import from `typezy/types`:
 | `Dictionary<T>` | `Record<string, T>` shorthand |
 
 ```typescript
-import type { Brand, DeepPartial, Prettify, NonEmptyArray } from 'typezy/types';
+import type { Brand, DeepPartial, Prettify, NonEmptyArray } from 'typezy';
 
 // Branded types for type-safe IDs
 type UserId = Brand<string, 'UserId'>;

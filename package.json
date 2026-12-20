@@ -16,46 +16,6 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
-    },
-    "./is": {
-      "import": {
-        "types": "./dist/is/index.d.ts",
-        "default": "./dist/is/index.js"
-      },
-      "require": {
-        "types": "./dist/is/index.d.cts",
-        "default": "./dist/is/index.cjs"
-      }
-    },
-    "./assert": {
-      "import": {
-        "types": "./dist/assert/index.d.ts",
-        "default": "./dist/assert/index.js"
-      },
-      "require": {
-        "types": "./dist/assert/index.d.cts",
-        "default": "./dist/assert/index.cjs"
-      }
-    },
-    "./validate": {
-      "import": {
-        "types": "./dist/validate/index.d.ts",
-        "default": "./dist/validate/index.js"
-      },
-      "require": {
-        "types": "./dist/validate/index.d.cts",
-        "default": "./dist/validate/index.cjs"
-      }
-    },
-    "./types": {
-      "import": {
-        "types": "./dist/types/index.d.ts",
-        "default": "./dist/types/index.js"
-      },
-      "require": {
-        "types": "./dist/types/index.d.cts",
-        "default": "./dist/types/index.cjs"
-      }
     }
   },
   "files": [

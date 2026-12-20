@@ -468,11 +468,9 @@ yarn add typezy
 <span class="comment"># pnpm</span>
 pnpm add typezy</code></pre>
       
-      <p>Typezy provides submodules for better tree-shaking, though modern bundlers handle the root import fine.</p>
-<pre><code><span class="keyword">import</span> { isString } <span class="keyword">from</span> <span class="string">'typezy'</span>;
-<span class="keyword">import</span> { assertString } <span class="keyword">from</span> <span class="string">'typezy/assert'</span>;
-<span class="keyword">import</span> { validateEmail } <span class="keyword">from</span> <span class="string">'typezy/validate'</span>;
-<span class="keyword">import</span> <span class="keyword">type</span> { DeepPartial } <span class="keyword">from</span> <span class="string">'typezy/types'</span>;</code></pre>
+      <p>Import everything from the package root. Typezy ships as a single side-effect-free ES module, so your bundler drops whatever you don't use.</p>
+<pre><code><span class="keyword">import</span> { isString, assertString, validateEmail } <span class="keyword">from</span> <span class="string">'typezy'</span>;
+<span class="keyword">import</span> <span class="keyword">type</span> { DeepPartial } <span class="keyword">from</span> <span class="string">'typezy'</span>;</code></pre>
     </section>
 
     <section id="type-checks">
@@ -542,7 +540,7 @@ pnpm add typezy</code></pre>
       <h2>Form Validation Pattern</h2>
       <p>Instead of throwing errors, the validation pattern returns a safe result object: <code>{ valid: boolean, error?: string }</code>. This is perfect for form validation and UI state.</p>
       
-<pre><code><span class="keyword">import</span> { createValidator, validateRequired, validateEmail, validateMinLength, collectErrors } <span class="keyword">from</span> <span class="string">'typezy/validate'</span>;
+<pre><code><span class="keyword">import</span> { createValidator, validateRequired, validateEmail, validateMinLength, collectErrors } <span class="keyword">from</span> <span class="string">'typezy'</span>;
 
 <span class="comment">// Compose validation rules to fail fast (returns first error)</span>
 <span class="keyword">const</span> validateUsername = <span class="function">createValidator</span>(
